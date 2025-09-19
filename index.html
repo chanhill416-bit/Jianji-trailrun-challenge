@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小山羊欢乐跑 - 尖岌顶登登登</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 使用 Inter 和 Noto Sans SC 字体 */
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* 自定义渐变背景 */
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 60%, rgba(249, 250, 251, 1) 100%);
+        }
+        /* 导航栏激活状态 */
+        .nav-link.active {
+            color: #3b82f6; /* 蓝色 */
+            font-weight: 700;
+        }
+        /* 标题下划线动画 */
+        .title-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .title-underline::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            bottom: -8px;
+            left: 20%;
+            background-color: #3b82f6;
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.3s ease-in-out;
+        }
+        .title-underline.in-view::after {
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 导航栏 -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-md transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black text-blue-600">小山羊欢乐跑</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-gray-600 hover:text-blue-500 transition">活动介绍</a>
+                <a href="#how-to" class="nav-link text-gray-600 hover:text-blue-500 transition">如何参加</a>
+                <a href="#leaderboard" class="nav-link text-gray-600 hover:text-blue-500 transition">当前排名</a>
+                <a href="#prizes" class="nav-link text-gray-600 hover:text-blue-500 transition">奖品设置</a>
+            </nav>
+            <a href="YOUR_SPREADSHEET_LINK_HERE" target="_blank" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition shadow-lg">
+                立即打卡
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 text-gray-600 hover:text-blue-500">活动介绍</a>
+            <a href="#how-to" class="block py-2 text-gray-600 hover:text-blue-500">如何参加</a>
+            <a href="#leaderboard" class="block py-2 text-gray-600 hover:text-blue-500">当前排名</a>
+            <a href="#prizes" class="block py-2 text-gray-600 hover:text-blue-500">奖品设置</a>
+            <a href="YOUR_SPREADSHEET_LINK_HERE" target="_blank" class="block mt-4 bg-blue-600 text-white text-center px-5 py-2 rounded-full hover:bg-blue-700 transition">立即打卡</a>
+        </div>
+    </header>
+
+    <!-- 主视觉区域 -->
+    <section class="relative h-screen flex items-center justify-center text-white text-center bg-cover bg-center" style="background-image: url('https://storage.googleapis.com/gemini-prod/images/2024/8/21/image_generation_result_0.jpeg');">
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="relative z-10 px-4">
+            <h1 class="text-5xl md:text-7xl font-black leading-tight mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">小山羊欢乐跑</h1>
+            <p class="text-3xl md:text-5xl font-bold mb-8" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">尖岌顶登登登</p>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto">月月有挑战，人人是“山羊”！征服尖岌顶，超越昨天的你！</p>
+            <a href="#about" class="mt-12 inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-full text-lg hover:bg-gray-200 transition-transform transform hover:scale-105 shadow-xl">
+                了解详情
+            </a>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-16 md:py-24">
+        <!-- 活动介绍 -->
+        <section id="about" class="mb-24">
+            <h2 class="text-4xl font-black text-center mb-12 title-underline">活动介绍</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg">
+                    <p><strong class="text-blue-600">活动目的：</strong>将日常拉练转化为有趣的持续性挑战，激发大家的训练积极性。通过共同的目标和排行榜，增进成员间的交流、学习和良性竞争，为越野赛进行科学有效的基础训练。</p>
+                    <p><strong class="text-blue-600">活动形式：</strong>采用在线共享表格进行自助打卡。每月评选出“尖岌顶之王”（攀登次数最多）和“最快山羊”（指定路线FKT纪录）。</p>
+                    <p><strong class="text-blue-600">评奖规则：</strong>每月评选一次。获奖候选人需提交GPS轨迹截图进行核验，核验通过后将进行公示并发放奖品。</p>
+                </div>
+                <div>
+                    <img src="https://i.imgur.com/uR1G5gT.jpeg" alt="尖岌顶路线图" class="rounded-2xl shadow-2xl w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/e2e8f0/4a5568?text=路线图加载失败';">
+                    <p class="text-center mt-2 text-gray-500">尖岌顶4条核心训练路线图</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 如何参加 -->
+        <section id="how-to" class="mb-24">
+            <h2 class="text-4xl font-black text-center mb-12 title-underline">如何参加</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- 步骤一 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2">
+                    <div class="bg-blue-100 text-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl font-black">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">随时开跑</h3>
+                    <p class="text-gray-600">前往尖岌顶完成登山训练，并使用运动App或手表记录完整轨迹。</p>
+                </div>
+                <!-- 步骤二 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2">
+                    <div class="bg-blue-100 text-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl font-black">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">在线登记</h3>
+                    <p class="text-gray-600">打开共享表格，在表格末尾添加一行，填上你的大名、日期和路线。</p>
+                </div>
+                <!-- 步骤三 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2">
+                    <div class="bg-blue-100 text-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl font-black">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">等待揭榜</h3>
+                    <p class="text-gray-600">每月初将在群内公布英雄榜！获奖者提交记录截图核验后即可领取奖励。</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="YOUR_SPREADSHEET_LINK_HERE" target="_blank" class="bg-blue-600 text-white font-bold px-10 py-4 rounded-full text-xl hover:bg-blue-700 transition-transform transform hover:scale-105 shadow-xl">
+                    前往在线表格打卡
+                </a>
+            </div>
+        </section>
+
+        <!-- 当前排名 -->
+        <section id="leaderboard" class="mb-24">
+            <h2 class="text-4xl font-black text-center mb-12 title-underline">当前排名 (示例)</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 尖岌顶之王 -->
+                <div>
+                    <h3 class="text-3xl font-bold text-center mb-6">👑 尖岌顶之王</h3>
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-4 text-lg font-bold">排名</th>
+                                    <th class="p-4 text-lg font-bold">跑者</th>
+                                    <th class="p-4 text-lg font-bold">登顶次数</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-4 text-xl">🥇</td>
+                                    <td class="p-4 font-bold">山羊A</td>
+                                    <td class="p-4 font-bold text-blue-600">25</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-4 text-xl">🥈</td>
+                                    <td class="p-4 font-bold">跑者B</td>
+                                    <td class="p-4 font-bold text-blue-600">21</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-4 text-xl">🥉</td>
+                                    <td class="p-4 font-bold">选手C</td>
+                                    <td class="p-4 font-bold text-blue-600">18</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4">4</td>
+                                    <td class="p-4">飞毛腿D</td>
+                                    <td class="p-4">15</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- 最快山羊 -->
+                <div>
+                    <h3 class="text-3xl font-bold text-center mb-6">⚡ 最快山羊 (FKT)</h3>
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <div class="p-4 border-b">
+                            <p class="font-bold text-lg">D上D下</p>
+                            <p class="text-2xl font-black text-blue-600">00:28:45 <span class="text-base font-normal text-gray-600">- by FKT大神</span></p>
+                        </div>
+                        <div class="p-4 border-b">
+                            <p class="font-bold text-lg">B上A下</p>
+                            <p class="text-2xl font-black text-blue-600">00:32:11 <span class="text-base font-normal text-gray-600">- by 速度之星</span></p>
+                        </div>
+                        <div class="p-4">
+                            <p class="font-bold text-lg">A上C下</p>
+                            <p class="text-2xl font-black text-blue-600">00:35:50 <span class="text-base font-normal text-gray-600">- by 爬坡王</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-8 text-gray-500">*注：排行榜数据为示例，实际数据请参考在线共享表格。每月初更新。*</p>
+        </section>
+
+        <!-- 奖品设置 -->
+        <section id="prizes" class="mb-24">
+            <h2 class="text-4xl font-black text-center mb-12 title-underline">奖品设置</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-5xl mb-4">👕</div>
+                    <h3 class="text-2xl font-bold mb-2">纪念T恤</h3>
+                    <p class="text-gray-600">为“尖岌顶之王”获奖者定制的专属荣誉T恤。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-5xl mb-4">🎒</div>
+                    <h3 class="text-2xl font-bold mb-2">跑步装备</h3>
+                    <p class="text-gray-600">为“最快山羊”纪录创造者准备的实用越野装备。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold mb-2">能量补给</h3>
+                    <p class="text-gray-600">能量胶、电解质等，为所有参与者随机抽取。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安全与环保 -->
+        <section id="safety" class="bg-blue-50 p-12 rounded-2xl">
+            <h2 class="text-4xl font-black text-center mb-12 title-underline">安全与环保</h2>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <h3 class="text-xl font-bold mb-2">⛑️ 安全第一</h3>
+                    <p>量力而行，建议结伴。携带足够的水、补给和通讯设备。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">🌿 无痕山野</h3>
+                    <p>爱护我们共同的训练场，请将自己产生的垃圾随身带走。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">🤝 诚信为本</h3>
+                    <p>所有打卡数据需真实有效，作弊者将被取消评奖资格。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 小山羊欢乐跑组委会. All Rights Reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">用脚步丈量热爱，用汗水浇灌成长！</p>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="hidden fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        const header = document.getElementById('header');
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-3');
+            } else {
+                header.classList.add('py-3');
+                header.classList.remove('py-2');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 页面滚动时，标题下划线动画和导航链接高亮
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const titles = document.querySelectorAll('.title-underline');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                const title = entry.target.querySelector('.title-underline');
+
+                if (entry.isIntersecting) {
+                    if (title) {
+                        title.classList.add('in-view');
+                    }
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    if (navLink) {
+                        navLink.classList.add('active');
+                    }
+                }
+            });
+        }, { rootMargin: "-30% 0px -70% 0px" });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // 观察标题进入视口
+        const titleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        titles.forEach(title => {
+            titleObserver.observe(title);
+        });
+
+    </script>
+</body>
+</html>
